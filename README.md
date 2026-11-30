@@ -20,8 +20,8 @@
   <br /><br />
   <!-- one composed panel: heatmap + activity + streaks + languages -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=5a901cd27a">
-    <img align="center" src="assets/status.svg?v=a8d9d03123" width="820"
+    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=3c64afb4ab">
+    <img align="center" src="assets/status.svg?v=869ed6d334" width="820"
       alt="Xiaodu status: contribution heatmap, 30-day activity, GitHub stats, streak and top languages">
   </picture>
 </p>
@@ -48,7 +48,8 @@
 
   <p align="center">
     <a href="https://github.com/Xiaodu2638/Live-QRCode"><img src="assets/cards/Live-QRCode.svg?v=4c043f4c15" width="380" alt="Live-QRCode" /></a>
-<a href="https://github.com/Xiaodu2638/Tarkov-Atlas"><img src="assets/cards/Tarkov-Atlas.svg?v=4605f1c378" width="380" alt="Tarkov-Atlas" /></a>
+<a href="https://github.com/Xiaodu2638/Tarkov-Atlas"><img src="assets/cards/Tarkov-Atlas.svg?v=4605f1c378" width="380" alt="Tarkov-Atlas" /></a><br/>
+<a href="https://github.com/Xiaodu2638/DuckGame-Android"><img src="assets/cards/DuckGame-Android.svg?v=9b67eb3e4e" width="380" alt="DuckGame-Android" /></a>
   </p>
 </p>
 
@@ -61,7 +62,7 @@
   <picture><img align="center" src="assets/skills.svg?v=b1195509d3" width="820"
     alt="Skills: languages, desktop and web frameworks, tools and platforms" /></picture>
   <br /><br />
-  <picture><img align="center" src="assets/stats/top-langs.svg?v=f2a76f5c3c" width="420" alt="Top languages by bytes" /></picture>
+  <picture><img align="center" src="assets/stats/top-langs.svg?v=64e618753c" width="420" alt="Top languages by bytes" /></picture>
 </p>
 
 <br />
