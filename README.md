@@ -47,9 +47,9 @@
   <br />
 
   <p align="center">
-    <a href="https://github.com/Xiaodu2638/Live-QRCode"><img src="assets/cards/Live-QRCode.svg?v=4c043f4c15" width="380" alt="Live-QRCode" /></a>
-<a href="https://github.com/Xiaodu2638/Tarkov-Atlas"><img src="assets/cards/Tarkov-Atlas.svg?v=4605f1c378" width="380" alt="Tarkov-Atlas" /></a><br/>
-<a href="https://github.com/Xiaodu2638/dsh-summer-engine"><img src="assets/cards/dsh-summer-engine.svg?v=72f1a85df9" width="380" alt="dsh-summer-engine" /></a>
+    <a href="https://github.com/Xiaodu2638/Live-QRCode"><img src="assets/cards/Live-QRCode.svg?v=9704389741" width="380" alt="Live-QRCode" /></a>
+<a href="https://github.com/Xiaodu2638/Tarkov-Atlas"><img src="assets/cards/Tarkov-Atlas.svg?v=7e30def9aa" width="380" alt="Tarkov-Atlas" /></a><br/>
+<a href="https://github.com/Xiaodu2638/dsh-summer-engine"><img src="assets/cards/dsh-summer-engine.svg?v=c0b1b3533f" width="380" alt="dsh-summer-engine" /></a>
   </p>
 </p>
 
