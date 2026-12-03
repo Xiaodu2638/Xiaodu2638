@@ -12,8 +12,8 @@ from typing import Any
 
 from ascii_art import ascii_banner
 from github_data import Day, Snapshot
-from svglib import (Svg, blur_filter, clip_rect, esc, linear_gradient, radial_gradient,
-                    text_width, wrap)
+from svglib import (Svg, blur_filter, clip_lines, clip_rect, esc, linear_gradient,
+                    radial_gradient, text_width, wrap)
 
 MONO = "'JetBrains Mono','Fira Code','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
@@ -355,7 +355,9 @@ def repo_card(cfg: dict[str, Any], repo: str, desc: str, meta: dict | None = Non
 
     s.text(42, 31, repo, size=13, fill=t["accent"], weight=700, mono=True)
 
-    lines = wrap(desc, W - 44, 11.5)[:2]
+    # two lines fit between the title and the footer; anything longer is
+    # truncated with an ellipsis rather than allowed to run off the canvas
+    lines = clip_lines(desc, W - 40, 11.5, 2)
     y = 50
     for ln in lines:
         s.text(20, y, ln, size=11.5, fill=t["text"], opacity=0.82)

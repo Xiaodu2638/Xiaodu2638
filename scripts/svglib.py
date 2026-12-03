@@ -14,24 +14,88 @@ from typing import Sequence
 
 W_TEXT = 0.55     # average advance per em for proportional faces
 W_MONO = 0.60     # advance per em for monospace faces
+W_WIDE = 1.00     # advance per em for CJK / full-width glyphs
 
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def _is_wide(ch: str) -> bool:
+    """CJK ideographs, kana, hangul and full-width punctuation occupy a full em.
+
+    Treating them as 0.55em (the Latin average) under-measures every Chinese
+    description by roughly half, so wrap() never breaks the line and the text
+    runs straight off the right edge of the canvas.
+    """
+    o = ord(ch)
+    return (
+        0x1100 <= o <= 0x115F      # hangul jamo
+        or 0x2E80 <= o <= 0x303E   # CJK radicals, kangxi, CJK punctuation
+        or 0x3041 <= o <= 0x33FF   # hiragana, katakana, CJK compat
+        or 0x3400 <= o <= 0x4DBF   # CJK ext A
+        or 0x4E00 <= o <= 0x9FFF   # CJK unified ideographs
+        or 0xA000 <= o <= 0xA4CF   # yi
+        or 0xAC00 <= o <= 0xD7A3   # hangul syllables
+        or 0xF900 <= o <= 0xFAFF   # CJK compat ideographs
+        or 0xFE30 <= o <= 0xFE6F   # CJK compat forms, small forms
+        or 0xFF00 <= o <= 0xFF60   # full-width forms
+        or 0xFFE0 <= o <= 0xFFE6   # full-width signs
+        or 0x1F300 <= o <= 0x1FAFF # emoji
+    )
+
+
 def text_width(text: str, size: float, spacing: float = 0.0, mono: bool = False) -> float:
     per = W_MONO if mono else W_TEXT
-    return len(text) * size * per + max(0, len(text) - 1) * spacing
+    width = sum(size * (W_WIDE if _is_wide(c) else per) for c in text)
+    return width + max(0, len(text) - 1) * spacing
+
+
+def _tokens(text: str) -> list[tuple[str, bool]]:
+    """Split into (token, had_space_before) wrap-able units.
+
+    Latin text breaks on whitespace, but Chinese has no spaces - splitting on
+    whitespace alone yields one giant token that can never be wrapped, so each
+    CJK character is emitted as its own token. Each token remembers whether the
+    source text had a space in front of it, which is the only reliable way to
+    rejoin: guessing from glyph width turned "信道:扫码" into "信道 : 扫码".
+    """
+    out: list[tuple[str, bool]] = []
+    buf = ""
+    space = False
+    for ch in text:
+        if _is_wide(ch):
+            if buf:
+                out.append((buf, space))
+                buf = ""
+                space = False
+            out.append((ch, space))
+            space = False
+        elif ch.isspace():
+            if buf:
+                out.append((buf, space))
+                buf = ""
+            space = True
+        else:
+            buf += ch
+    if buf:
+        out.append((buf, space))
+    return out
 
 
 def wrap(text: str, max_width: float, size: float, mono: bool = False) -> list[str]:
-    """Greedy word wrap against the estimated advance width."""
-    words = text.split()
+    """Greedy wrap against the estimated advance width.
+
+    Spacing between tokens is taken from the source text rather than inferred,
+    so "Docker 一键部署" keeps its space while "信道:扫码" stays flush.
+    """
     lines: list[str] = []
     cur = ""
-    for w in words:
-        cand = (cur + " " + w).strip()
+    for w, had_space in _tokens(text):
+        if not cur:
+            cand = w
+        else:
+            cand = cur + (" " if had_space else "") + w
         if text_width(cand, size, mono=mono) <= max_width or not cur:
             cur = cand
         else:
@@ -40,6 +104,25 @@ def wrap(text: str, max_width: float, size: float, mono: bool = False) -> list[s
     if cur:
         lines.append(cur)
     return lines
+
+
+def clip_lines(text: str, max_width: float, size: float, max_lines: int,
+               mono: bool = False, ellipsis: str = "…") -> list[str]:
+    """Wrap to at most max_lines, ellipsising the last line if it was cut.
+
+    A fixed-height card cannot grow, so overflowing text must be shortened
+    honestly instead of being drawn past the canvas edge and clipped by the
+    SVG viewport (which silently swallowed half a Chinese description).
+    """
+    lines = wrap(text, max_width, size, mono=mono)
+    if len(lines) <= max_lines:
+        return lines
+    kept = lines[:max_lines]
+    last = kept[-1]
+    while last and text_width(last + ellipsis, size, mono=mono) > max_width:
+        last = last[:-1]
+    kept[-1] = last.rstrip() + ellipsis
+    return kept
 
 
 class Svg:

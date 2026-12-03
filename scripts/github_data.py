@@ -56,6 +56,7 @@ class Snapshot:
     best_streak: int = 0
     current_streak: int = 0
     fetched_at: str = ""
+    listed_repos: int = 0   # raw entries from the API, forks included
 
 
 def _get_json(s: requests.Session, url: str, tries: int = 4, timeout: int = 30):
@@ -187,6 +188,7 @@ def fetch_snapshot(cfg: dict[str, Any], token: str | None = None) -> Snapshot:
         print("  ! repos failed")
         repos = []
 
+    snap.listed_repos = len(repos)
     agg: dict[str, int] = {}
     for rp in repos:
         if rp.get("fork"):
@@ -227,6 +229,13 @@ def load_or_fetch(cfg, cache_path: str, offline: bool = False) -> Snapshot:
             raise RuntimeError("no language breakdown (repos or languages_unavailable)")
         if not snap.repos:
             raise RuntimeError("no repositories returned")
+        # GitHub reports public_repos for the account; if the listing returns fewer
+        # *raw* entries (forks included, before filtering) then requests were
+        # dropped rather than the user deleting projects. Publishing that would
+        # silently shrink the pinned cards and the language percentages.
+        if snap.public_repos and snap.listed_repos < snap.public_repos:
+            raise RuntimeError(
+                f"incomplete repo list ({snap.listed_repos} of {snap.public_repos} public repos)")
     except Exception as exc:  # noqa: BLE001
         print(f"  ! live fetch failed ({exc}); falling back to cache")
         if os.path.exists(cache_path):
@@ -250,7 +259,7 @@ def _to_json(snap: Snapshot) -> dict:
         "repos": [r.__dict__ for r in snap.repos],
         "languages": snap.languages, "stars": snap.stars, "forks": snap.forks,
         "best_streak": snap.best_streak, "current_streak": snap.current_streak,
-        "fetched_at": snap.fetched_at,
+        "fetched_at": snap.fetched_at, "listed_repos": snap.listed_repos,
     }
 
 
@@ -265,5 +274,5 @@ def _from_json(d: dict) -> Snapshot:
         languages=[tuple(x) for x in d.get("languages", [])],
         stars=d.get("stars", 0), forks=d.get("forks", 0),
         best_streak=d.get("best_streak", 0), current_streak=d.get("current_streak", 0),
-        fetched_at=d.get("fetched_at", ""),
+        fetched_at=d.get("fetched_at", ""), listed_repos=d.get("listed_repos", 0),
     )
