@@ -20,8 +20,8 @@
   <br /><br />
   <!-- one composed panel: heatmap + activity + streaks + languages -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=82b084e9e4">
-    <img align="center" src="assets/status.svg?v=ad6b734b52" width="820"
+    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=9ee1bb51bd">
+    <img align="center" src="assets/status.svg?v=e4b28bd863" width="820"
       alt="Xiaodu status: contribution heatmap, 30-day activity, GitHub stats, streak and top languages">
   </picture>
 </p>
@@ -62,7 +62,7 @@
   <picture><img align="center" src="assets/skills.svg?v=b1195509d3" width="820"
     alt="Skills: languages, desktop and web frameworks, tools and platforms" /></picture>
   <br /><br />
-  <picture><img align="center" src="assets/stats/top-langs.svg?v=48bfa77d94" width="420" alt="Top languages by bytes" /></picture>
+  <picture><img align="center" src="assets/stats/top-langs.svg?v=5b2287a3af" width="420" alt="Top languages by bytes" /></picture>
 </p>
 
 <br />
