@@ -20,8 +20,8 @@
   <br /><br />
   <!-- one composed panel: heatmap + activity + streaks + languages -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=9ee1bb51bd">
-    <img align="center" src="assets/status.svg?v=e4b28bd863" width="820"
+    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=f57c968055">
+    <img align="center" src="assets/status.svg?v=0f5a872df2" width="820"
       alt="Xiaodu status: contribution heatmap, 30-day activity, GitHub stats, streak and top languages">
   </picture>
 </p>
@@ -49,7 +49,7 @@
   <p align="center">
     <a href="https://github.com/Xiaodu2638/Live-QRCode"><img src="assets/cards/Live-QRCode.svg?v=9704389741" width="380" alt="Live-QRCode" /></a>
 <a href="https://github.com/Xiaodu2638/Tarkov-Atlas"><img src="assets/cards/Tarkov-Atlas.svg?v=7e30def9aa" width="380" alt="Tarkov-Atlas" /></a><br/>
-<a href="https://github.com/Xiaodu2638/dsh-summer-engine"><img src="assets/cards/dsh-summer-engine.svg?v=c0b1b3533f" width="380" alt="dsh-summer-engine" /></a>
+<a href="https://github.com/Xiaodu2638/dsh-summer-dsh-connector"><img src="assets/cards/dsh-summer-dsh-connector.svg?v=c10e749adf" width="380" alt="dsh-summer-dsh-connector" /></a>
   </p>
 </p>
 
@@ -62,7 +62,7 @@
   <picture><img align="center" src="assets/skills.svg?v=b1195509d3" width="820"
     alt="Skills: languages, desktop and web frameworks, tools and platforms" /></picture>
   <br /><br />
-  <picture><img align="center" src="assets/stats/top-langs.svg?v=5b2287a3af" width="420" alt="Top languages by bytes" /></picture>
+  <picture><img align="center" src="assets/stats/top-langs.svg?v=ded42f12bd" width="420" alt="Top languages by bytes" /></picture>
 </p>
 
 <br />

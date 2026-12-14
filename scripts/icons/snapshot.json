@@ -5,43 +5,8 @@
  "followers": 0,
  "following": 1,
  "public_repos": 6,
- "total_contributions": 199,
+ "total_contributions": 200,
  "days": [
-  [
-   "2025-12-07",
-   0,
-   0
-  ],
-  [
-   "2025-12-08",
-   0,
-   0
-  ],
-  [
-   "2025-12-09",
-   0,
-   0
-  ],
-  [
-   "2025-12-10",
-   0,
-   0
-  ],
-  [
-   "2025-12-11",
-   0,
-   0
-  ],
-  [
-   "2025-12-12",
-   0,
-   0
-  ],
-  [
-   "2025-12-13",
-   0,
-   0
-  ],
   [
    "2025-12-14",
    0,
@@ -1814,8 +1779,8 @@
   ],
   [
    "2026-12-03",
-   3,
-   8
+   2,
+   4
   ],
   [
    "2026-12-04",
@@ -1830,23 +1795,58 @@
   [
    "2026-12-06",
    1,
-   3
+   2
   ],
   [
    "2026-12-07",
+   0,
+   0
+  ],
+  [
+   "2026-12-08",
+   0,
+   0
+  ],
+  [
+   "2026-12-09",
+   0,
+   0
+  ],
+  [
+   "2026-12-10",
+   2,
+   4
+  ],
+  [
+   "2026-12-11",
    1,
-   2
+   3
+  ],
+  [
+   "2026-12-12",
+   1,
+   1
+  ],
+  [
+   "2026-12-13",
+   0,
+   0
+  ],
+  [
+   "2026-12-14",
+   0,
+   0
   ]
  ],
  "repos": [
   {
-   "name": "dsh-summer-engine",
-   "description": "Summer Engine for DeepSeek Harness: editor MCP tools + game-dev skill library, switched on per project with /summer",
+   "name": "dsh-summer-dsh-connector",
+   "description": "Connect a desktop Summer Engine editor to DeepSeek Harness: builds the dsh launcher Summer looks for, sets SUMMER_DSH_BIN, verifies the ACP handshake.",
    "language": "JavaScript",
    "stars": 0,
    "forks": 0,
-   "url": "https://github.com/Xiaodu2638/dsh-summer-engine",
-   "updated": "2026-12-07"
+   "url": "https://github.com/Xiaodu2638/dsh-summer-dsh-connector",
+   "updated": "2026-12-10"
   },
   {
    "name": "DuckGame-Android",
@@ -1864,7 +1864,7 @@
    "stars": 1,
    "forks": 0,
    "url": "https://github.com/Xiaodu2638/Xiaodu2638",
-   "updated": "2026-12-03"
+   "updated": "2026-12-07"
   },
   {
    "name": "Tarkov-Atlas",
@@ -1873,7 +1873,7 @@
    "stars": 1,
    "forks": 0,
    "url": "https://github.com/Xiaodu2638/Tarkov-Atlas",
-   "updated": "2026-12-06"
+   "updated": "2026-12-12"
   },
   {
    "name": "Live-QRCode",
@@ -1888,11 +1888,11 @@
  "languages": [
   [
    "C#",
-   11683966
+   11731324
   ],
   [
    "Python",
-   294392
+   296852
   ],
   [
    "HTML",
@@ -1900,7 +1900,7 @@
   ],
   [
    "JavaScript",
-   30186
+   46482
   ],
   [
    "PowerShell",
@@ -1922,7 +1922,7 @@
  "stars": 4,
  "forks": 0,
  "best_streak": 7,
- "current_streak": 6,
- "fetched_at": "2026-12-07T13:14:29+00:00",
+ "current_streak": 3,
+ "fetched_at": "2026-12-14T19:04:24+00:00",
  "listed_repos": 6
 }
