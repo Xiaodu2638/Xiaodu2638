@@ -20,8 +20,8 @@
   <br /><br />
   <!-- one composed panel: heatmap + activity + streaks + languages -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=f57c968055">
-    <img align="center" src="assets/status.svg?v=0f5a872df2" width="820"
+    <source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg?v=79ffccb942">
+    <img align="center" src="assets/status.svg?v=697196bf26" width="820"
       alt="Xiaodu status: contribution heatmap, 30-day activity, GitHub stats, streak and top languages">
   </picture>
 </p>
